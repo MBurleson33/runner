@@ -2,7 +2,7 @@
   "appId": "com.mattburleson.paceup",
   "appName": "PaceUp",
   "webDir": "www",
-  "backgroundColor": "#F7F6FB",
+  "backgroundColor": "#CC3B00",
   "appendUserAgent": "PaceUp/1.0 (+https://github.com/MBurleson33/runner)",
   "ios": { "contentInset": "never" },
   "plugins": { "SystemBars": { "style": "DARK" } }
