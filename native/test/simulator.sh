@@ -25,6 +25,11 @@ DATA=$(xcrun simctl get_app_container "$DEV" "$ID" data)
 cp "$DATA/Documents/workout-log.txt" "$DATA/Library/Application Support/PaceUp/"*.json "$OUT/" || true
 echo "--- log"; cat "$OUT/workout-log.txt"; echo "--- run"; cat "$OUT/prog.json"; echo
 xcrun simctl shutdown "$DEV" || true
+# Small copies in the log, so the screens can be checked without downloading anything
+for f in 1-start 2-finish; do
+  sips -Z 900 -s format jpeg -s formatOptions 55 "$OUT/$f.png" --out "$OUT/$f.jpg" >/dev/null
+  echo "IMAGE $f $(base64 < "$OUT/$f.jpg" | tr -d '\n')"
+done
 python3 - "$OUT" <<'P'
 import json,re,sys
 o=sys.argv[1]; log=[l.split(' ',2) for l in open(o+'/workout-log.txt').read().splitlines()]; bad=0
