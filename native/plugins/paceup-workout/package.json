@@ -1,0 +1,8 @@
+{
+  "name": "paceup-workout",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Keeps a PaceUp workout going while the iPhone is locked: GPS, cues and vibration.",
+  "files": ["ios/", "Package.swift"],
+  "capacitor": { "ios": { "src": "ios" } }
+}

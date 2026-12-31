@@ -1,0 +1,18 @@
+{
+  "name": "paceup-native",
+  "private": true,
+  "version": "1.0.0",
+  "description": "The iPhone app for PaceUp. It wraps ../index.html and adds locked-screen tracking and cues.",
+  "scripts": {
+    "www": "node scripts/www.mjs",
+    "sync": "node scripts/www.mjs && cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/ios": "^9.2.1",
+    "paceup-workout": "file:plugins/paceup-workout"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1"
+  }
+}
