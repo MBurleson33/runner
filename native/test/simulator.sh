@@ -13,8 +13,10 @@ xcrun simctl install "$DEV" "$APP"
 xcrun simctl privacy "$DEV" grant location "$ID"
 # 2.8 m/s, updated every second, along a bent path
 xcrun simctl location "$DEV" start --speed=2.8 --interval=1 35.46760,-97.51640 35.46900,-97.51640 35.46900,-97.51300 35.47100,-97.51300
+# Settings is slow to open the first time, so open it once before the workout starts
+xcrun simctl launch "$DEV" com.apple.Preferences; sleep 45
 xcrun simctl launch "$DEV" "$ID"
-sleep 14; xcrun simctl io "$DEV" screenshot "$OUT/1-start.png" >/dev/null
+sleep 9; xcrun simctl io "$DEV" screenshot "$OUT/1-start.png" >/dev/null
 xcrun simctl launch "$DEV" com.apple.Preferences   # PaceUp goes to the background
 sleep 100
 xcrun simctl launch "$DEV" "$ID"                    # and comes back after the workout ended
