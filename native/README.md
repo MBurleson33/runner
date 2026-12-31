@@ -8,4 +8,4 @@ The same `index.html` as the website, wrapped with Capacitor, plus one small plu
 - `test/screens.py`: checks the page's iPhone behavior on a computer.
 - `test/simulator.sh`: runs a workout in the iPhone simulator with the app in the background.
 
-GitHub Actions ("iPhone app") builds and tests every change. Running it by hand with "upload" on sends a build to TestFlight; the secrets it needs are listed at the top of `.github/workflows/iphone.yml`.
+GitHub Actions ("iPhone app") builds and tests every change. Pushing a tag named `testflight-1` (then 2, 3...) sends a build to TestFlight; the secrets it needs are listed at the top of `.github/workflows/iphone.yml`.

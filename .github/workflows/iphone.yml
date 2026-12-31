@@ -1,7 +1,8 @@
 # The PaceUp iPhone app (native/), built on a GitHub-hosted Mac.
 #  - Every push to iphone-app or main that touches the app: builds it and runs a workout in a simulator.
 #    No signing and no Apple account needed.
-#  - Actions tab > "iPhone app" > Run workflow, with "upload" on: signs it and sends it to TestFlight.
+#  - A tag named testflight-<anything>: also signs it and sends it to TestFlight. Once this file is on
+#    main, Actions tab > "iPhone app" > Run workflow does the same.
 #    Needs these repository secrets (Settings > Secrets and variables > Actions):
 #      APPLE_TEAM_ID   10-character Team ID (developer.apple.com > Account > Membership details)
 #      ASC_KEY_ID      App Store Connect API key ID (App Store Connect > Users and Access > Integrations)
@@ -12,6 +13,7 @@ name: iPhone app
 on:
   push:
     branches: [main, iphone-app]
+    tags: ["testflight-*"]
     paths: ["native/**", "index.html", "images/**", ".github/workflows/iphone.yml"]
   workflow_dispatch:
     inputs:
@@ -61,7 +63,7 @@ jobs:
             -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build | tail -n 5
 
   testflight:
-    if: github.event_name == 'workflow_dispatch' && inputs.upload
+    if: startsWith(github.ref, 'refs/tags/testflight-') || (github.event_name == 'workflow_dispatch' && inputs.upload)
     needs: test
     runs-on: macos-latest
     timeout-minutes: 45
